@@ -3,806 +3,425 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kuis Rukun Islam - Dua Pemain Simultan</title>
+    <title>Kuis Matematika Interaktif</title>
     <style>
         * {
-            margin: 0;
-            padding: 0;
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         
         body {
-            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            margin: 0;
+            padding: 20px;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             color: #333;
-            overflow: hidden;
         }
         
         .container {
-            background-color: rgba(255, 255, 255, 0.9);
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            width: 95%;
-            max-width: 1200px;
-            height: 90vh;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 600px;
+            padding: 30px;
+            text-align: center;
         }
         
         h1 {
-            color: #1a2a6c;
-            margin-bottom: 15px;
-            font-size: 2rem;
-            text-align: center;
+            color: #2575fc;
+            margin-top: 0;
         }
         
-        .game-area {
-            display: flex;
-            flex: 1;
-            gap: 20px;
+        .screen {
+            display: none;
         }
         
-        .player-section {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            border-radius: 15px;
-            padding: 15px;
-            position: relative;
+        #start-screen {
+            display: block;
         }
         
-        .player1-section {
-            background-color: rgba(66, 133, 244, 0.1);
-            border: 2px solid #4285f4;
-        }
-        
-        .player2-section {
-            background-color: rgba(234, 67, 53, 0.1);
-            border: 2px solid #ea4335;
-        }
-        
-        .player-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #ddd;
-        }
-        
-        .player-name {
-            font-size: 1.5rem;
-            font-weight: bold;
-        }
-        
-        .player1-name {
-            color: #4285f4;
-        }
-        
-        .player2-name {
-            color: #ea4335;
-        }
-        
-        .player-score {
-            font-size: 1.8rem;
-            font-weight: bold;
-            padding: 5px 15px;
-            border-radius: 10px;
+        .btn {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            border: none;
+            border-radius: 50px;
             color: white;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 12px 30px;
+            margin: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
         
-        .player1-score {
-            background-color: #4285f4;
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
         }
         
-        .player2-score {
-            background-color: #ea4335;
+        .btn:active {
+            transform: translateY(1px);
         }
         
-        .question-area {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background-color: #f8f9fa;
-            border-radius: 15px;
-            padding: 20px;
-            margin: 0 20px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        .option {
+            background-color: #f5f5f5;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px 0;
+            padding: 15px;
+            text-align: left;
+            transition: all 0.2s;
         }
         
-        .question {
-            font-size: 1.8rem;
-            margin-bottom: 30px;
-            text-align: center;
-            color: #333;
+        .option:hover {
+            background-color: #e9f0ff;
+            border-color: #2575fc;
         }
         
-        .progress-container {
-            width: 100%;
-            margin-bottom: 20px;
+        .option.correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .option.incorrect {
+            background-color: #f8d7da;
+            border-color: #dc3545;
         }
         
         .progress-bar {
+            background-color: #e0e0e0;
+            border-radius: 10px;
             height: 10px;
-            background-color: #ddd;
-            border-radius: 5px;
+            margin: 20px 0;
             overflow: hidden;
         }
         
         .progress {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
             height: 100%;
-            background-color: #1a2a6c;
             width: 0%;
-            transition: width 0.5s ease;
+            transition: width 0.5s;
         }
         
-        .question-counter {
-            font-size: 1rem;
-            color: #666;
-            margin-top: 5px;
-        }
-        
-        .options-container {
+        .stats {
             display: flex;
-            flex-direction: column;
-            gap: 15px;
-            width: 100%;
+            justify-content: space-between;
+            margin: 20px 0;
         }
         
-        .option {
-            padding: 15px;
-            background-color: white;
-            border: 2px solid #ddd;
+        .stat {
+            background-color: #f8f9fa;
             border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 1.2rem;
-            text-align: center;
-        }
-        
-        .option:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-        
-        .option.correct {
-            background-color: #4caf50;
-            color: white;
-            border-color: #4caf50;
-        }
-        
-        .option.incorrect {
-            background-color: #f44336;
-            color: white;
-            border-color: #f44336;
-        }
-        
-        .option.answered {
-            pointer-events: none;
+            padding: 10px;
+            width: 30%;
         }
         
         .feedback {
-            margin-top: 20px;
-            font-size: 1.2rem;
+            font-size: 18px;
             font-weight: bold;
-            min-height: 30px;
-            text-align: center;
+            margin: 15px 0;
+            min-height: 27px;
         }
         
-        .feedback.correct {
-            color: #4caf50;
+        .correct-feedback {
+            color: #28a745;
         }
         
-        .feedback.incorrect {
-            color: #f44336;
+        .incorrect-feedback {
+            color: #dc3545;
         }
         
-        .start-screen, .result-screen {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(255, 255, 255, 0.95);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            border-radius: 20px;
-            z-index: 10;
+        #question {
+            font-size: 22px;
+            margin: 20px 0;
         }
         
-        .start-content, .result-content {
-            text-align: center;
-            max-width: 600px;
-            padding: 20px;
+        #result-screen h2 {
+            color: #2575fc;
         }
         
-        .start-content h2, .result-content h2 {
-            color: #1a2a6c;
-            margin-bottom: 20px;
-            font-size: 2.5rem;
-        }
-        
-        .start-content p {
-            font-size: 1.2rem;
-            margin-bottom: 30px;
-            line-height: 1.6;
-        }
-        
-        .start-btn, .restart-btn {
-            background-color: #1a2a6c;
-            color: white;
-            border: none;
-            padding: 15px 30px;
-            font-size: 1.2rem;
-            border-radius: 30px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        
-        .start-btn:hover, .restart-btn:hover {
-            background-color: #0d1a4a;
-            transform: scale(1.05);
-        }
-        
-        .game-screen {
-            display: none;
-            height: 100%;
-        }
-        
-        .result-screen {
-            display: none;
-        }
-        
-        .winner {
-            font-size: 2.5rem;
-            margin-bottom: 30px;
-            color: #1a2a6c;
-        }
-        
-        .final-scores {
-            display: flex;
-            justify-content: space-around;
-            margin-bottom: 30px;
-            width: 100%;
-        }
-        
-        .final-score {
-            padding: 20px;
-            border-radius: 15px;
-            width: 40%;
-            text-align: center;
-        }
-        
-        .final-score.player1 {
-            background-color: #4285f4;
-            color: white;
-        }
-        
-        .final-score.player2 {
-            background-color: #ea4335;
-            color: white;
-        }
-        
-        .final-score h3 {
-            margin-bottom: 15px;
-            font-size: 1.5rem;
-        }
-        
-        .final-score .score {
-            font-size: 3rem;
+        .score-display {
+            font-size: 48px;
             font-weight: bold;
+            color: #6a11cb;
+            margin: 20px 0;
         }
         
-        .timer {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #1a2a6c;
-            margin-bottom: 15px;
-        }
-        
-        .player-status {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            padding: 5px 10px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: bold;
-            color: white;
-        }
-        
-        .status-waiting {
-            background-color: #9e9e9e;
-        }
-        
-        .status-ready {
-            background-color: #4caf50;
-        }
-        
-        .status-answered {
-            background-color: #ff9800;
-        }
-        
-        @media (max-width: 768px) {
-            .container {
-                flex-direction: column;
-                height: auto;
-                min-height: 90vh;
-            }
-            
-            .game-area {
-                flex-direction: column;
-            }
-            
-            .question-area {
-                margin: 0 0 20px 0;
-            }
-            
-            .question {
-                font-size: 1.4rem;
-            }
-            
-            .option {
-                font-size: 1rem;
-                padding: 12px;
-            }
+        .celebration {
+            font-size: 60px;
+            margin: 20px 0;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>Kuis Rukun Islam - Dua Pemain</h1>
-        
-        <div class="start-screen" id="startScreen">
-            <div class="start-content">
-                <h2>Kuis Rukun Islam</h2>
-                <p>Uji pengetahuanmu tentang Rukun Islam bersama temanmu!</p>
-                <p>Permainan ini untuk dua pemain yang bermain secara bersamaan. Setiap pemain akan melihat pertanyaan yang sama dan memilih jawaban secara independen.</p>
-                <p>Pemain yang menjawab dengan benar dan lebih cepat akan mendapatkan poin lebih banyak!</p>
-                <button class="start-btn" onclick="startGame()">Mulai Permainan</button>
-            </div>
+        <!-- Layar Awal -->
+        <div id="start-screen" class="screen">
+            <h1>Kuis Matematika Interaktif</h1>
+            <p>Uji kemampuan matematika Anda dengan kuis ini!</p>
+            <p>Anda akan menjawab 10 pertanyaan dengan waktu terbatas.</p>
+            <button id="start-btn" class="btn">Mulai Kuis</button>
         </div>
         
-        <div class="game-screen" id="gameScreen">
-            <div class="game-area">
-                <!-- Player 1 Section -->
-                <div class="player-section player1-section">
-                    <div class="player-status status-waiting" id="player1Status">Menunggu</div>
-                    <div class="player-header">
-                        <div class="player-name player1-name">Pemain 1</div>
-                        <div class="player-score player1-score" id="player1Score">0</div>
-                    </div>
-                    <div class="options-container" id="player1Options">
-                        <!-- Options will be generated by JavaScript -->
-                    </div>
-                    <div class="feedback" id="player1Feedback"></div>
-                </div>
-                
-                <!-- Question Area -->
-                <div class="question-area">
-                    <div class="timer" id="timer">10</div>
-                    <div class="progress-container">
-                        <div class="progress-bar">
-                            <div class="progress" id="progress"></div>
-                        </div>
-                        <div class="question-counter" id="questionCounter">Pertanyaan 1 dari 20</div>
-                    </div>
-                    <div class="question" id="question">Pertanyaan akan muncul di sini</div>
-                </div>
-                
-                <!-- Player 2 Section -->
-                <div class="player-section player2-section">
-                    <div class="player-status status-waiting" id="player2Status">Menunggu</div>
-                    <div class="player-header">
-                        <div class="player-name player2-name">Pemain 2</div>
-                        <div class="player-score player2-score" id="player2Score">0</div>
-                    </div>
-                    <div class="options-container" id="player2Options">
-                        <!-- Options will be generated by JavaScript -->
-                    </div>
-                    <div class="feedback" id="player2Feedback"></div>
-                </div>
+        <!-- Layar Pertanyaan -->
+        <div id="question-screen" class="screen">
+            <div class="stats">
+                <div class="stat">Pertanyaan: <span id="question-count">1/10</span></div>
+                <div class="stat">Skor: <span id="score">0</span></div>
+                <div class="stat">Waktu: <span id="timer">30</span>s</div>
             </div>
+            
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+            
+            <h2 id="question">Pertanyaan akan muncul di sini</h2>
+            
+            <div id="options-container">
+                <!-- Opsi jawaban akan diisi oleh JavaScript -->
+            </div>
+            
+            <div class="feedback" id="feedback"></div>
+            
+            <button id="next-btn" class="btn" style="display: none;">Lanjut</button>
         </div>
         
-        <div class="result-screen" id="resultScreen">
-            <div class="result-content">
-                <h2>Hasil Permainan</h2>
-                <div class="winner" id="winner"></div>
-                <div class="final-scores">
-                    <div class="final-score player1">
-                        <h3>Pemain 1</h3>
-                        <div class="score" id="finalScore1">0</div>
-                    </div>
-                    <div class="final-score player2">
-                        <h3>Pemain 2</h3>
-                        <div class="score" id="finalScore2">0</div>
-                    </div>
-                </div>
-                <button class="restart-btn" onclick="restartGame()">Main Lagi</button>
-            </div>
+        <!-- Layar Hasil -->
+        <div id="result-screen" class="screen">
+            <h2>Hasil Kuis</h2>
+            <div class="celebration" id="celebration">🎉</div>
+            <div class="score-display" id="final-score">0</div>
+            <p id="result-message"></p>
+            <button id="restart-btn" class="btn">Main Lagi</button>
         </div>
     </div>
 
     <script>
-        // Data pertanyaan dan jawaban
+        // Data pertanyaan
         const questions = [
             {
-                question: "Rukun Islam jumlahnya ada...",
-                options: ["Tiga", "Lima", "Tujuh"],
-                correctAnswer: "B"
+                question: "Berapakah hasil dari 15 + 27?",
+                options: ["40", "42", "32", "38"],
+                correct: 1
             },
             {
-                question: "Rukun Islam yang pertama adalah...",
-                options: ["Salat", "Puasa", "Syahadat"],
-                correctAnswer: "C"
+                question: "Jika 3x + 5 = 20, berapakah nilai x?",
+                options: ["3", "4", "5", "6"],
+                correct: 2
             },
             {
-                question: "Rukun Islam yang kedua adalah...",
-                options: ["Salat", "Haji", "Zakat"],
-                correctAnswer: "A"
+                question: "Berapakah 25% dari 80?",
+                options: ["15", "20", "25", "30"],
+                correct: 1
             },
             {
-                question: "Rukun Islam yang ketiga adalah...",
-                options: ["Puasa", "Salat", "Zakat"],
-                correctAnswer: "C"
+                question: "Bentuk sederhana dari 6/8 adalah?",
+                options: ["1/2", "2/4", "3/4", "4/6"],
+                correct: 2
             },
             {
-                question: "Rukun Islam yang keempat adalah...",
-                options: ["Syahadat", "Puasa", "Haji"],
-                correctAnswer: "B"
+                question: "Berapakah hasil dari 7 × 8?",
+                options: ["54", "56", "58", "60"],
+                correct: 1
             },
             {
-                question: "Rukun Islam yang kelima (terakhir) adalah...",
-                options: ["Haji", "Salat", "Puasa"],
-                correctAnswer: "A"
+                question: "Jika sebuah segitiga memiliki alas 10 cm dan tinggi 5 cm, berapakah luasnya?",
+                options: ["20 cm²", "25 cm²", "30 cm²", "35 cm²"],
+                correct: 1
             },
             {
-                question: "Mengucap dua kalimat syahadat adalah rukun Islam ke...",
-                options: ["Satu", "Dua", "Tiga"],
-                correctAnswer: "A"
+                question: "Berapakah hasil dari 12²?",
+                options: ["124", "134", "144", "154"],
+                correct: 2
             },
             {
-                question: "Menyembah Allah disebut juga...",
-                options: ["Bermain", "Salat", "Tidur"],
-                correctAnswer: "B"
+                question: "Berapakah 3/5 sebagai persentase?",
+                options: ["30%", "50%", "60%", "80%"],
+                correct: 2
             },
             {
-                question: "Salat wajib dalam sehari semalam ada...",
-                options: ["Dua waktu", "Tiga waktu", "Lima waktu"],
-                correctAnswer: "C"
+                question: "Jika a = 5 dan b = 3, berapakah nilai dari 2a + 3b?",
+                options: ["16", "19", "21", "24"],
+                correct: 1
             },
             {
-                question: "Salat Subuh dikerjakan sebanyak...",
-                options: ["2 rakaat", "3 rakaat", "4 rakaat"],
-                correctAnswer: "A"
-            },
-            {
-                question: "Memberi sebagian harta untuk orang miskin disebut...",
-                options: ["Salat", "Zakat", "Puasa"],
-                correctAnswer: "B"
-            },
-            {
-                question: "Menahan lapar dan haus dari pagi sampai magrib disebut...",
-                options: ["Puasa", "Zakat", "Haji"],
-                correctAnswer: "A"
-            },
-            {
-                question: "Puasa wajib dilaksanakan pada bulan...",
-                options: ["Ramadan", "Syawal", "Agustus"],
-                correctAnswer: "A"
-            },
-            {
-                question: "Pergi ke Ka'bah di Mekah jika mampu disebut...",
-                options: ["Salat Id", "Umrah", "Haji"],
-                correctAnswer: "C"
-            },
-            {
-                question: "\"Asyhadu an laa ilaaha illallah\" adalah bunyi...",
-                options: ["Takbir", "Syahadat", "Doa makan"],
-                correctAnswer: "B"
-            },
-            {
-                question: "Orang yang berpuasa, saat matahari terbenam (magrib) segera...",
-                options: ["Sahur", "Berbuka", "Tidur"],
-                correctAnswer: "B"
-            },
-            {
-                question: "Zakat fitrah biasanya dibayar pada bulan...",
-                options: ["Haji", "Ramadan", "Maulid"],
-                correctAnswer: "B"
-            },
-            {
-                question: "Salat Magrib ada...",
-                options: ["2 rakaat", "3 rakaat", "4 rakaat"],
-                correctAnswer: "B"
-            },
-            {
-                question: "Saat melaksanakan haji, orang-orang pergi ke kota...",
-                options: ["Mekah", "Jakarta", "Madinah"],
-                correctAnswer: "A"
-            },
-            {
-                question: "Melaksanakan Rukun Islam adalah perintah...",
-                options: ["Teman", "Guru", "Allah SWT"],
-                correctAnswer: "C"
+                question: "Berapakah hasil dari 144 ÷ 12?",
+                options: ["10", "11", "12", "13"],
+                correct: 2
             }
         ];
 
-        // Game state
+        // Variabel game
         let currentQuestion = 0;
-        let scores = { player1: 0, player2: 0 };
-        let gameActive = false;
-        let player1Answered = false;
-        let player2Answered = false;
-        let player1ResponseTime = 0;
-        let player2ResponseTime = 0;
-        let timeLeft = 10;
-        let timerInterval = null;
-        let questionStartTime = 0;
-
-        // DOM elements
-        const startScreen = document.getElementById('startScreen');
-        const gameScreen = document.getElementById('gameScreen');
-        const resultScreen = document.getElementById('resultScreen');
-        const questionEl = document.getElementById('question');
-        const player1OptionsEl = document.getElementById('player1Options');
-        const player2OptionsEl = document.getElementById('player2Options');
-        const player1FeedbackEl = document.getElementById('player1Feedback');
-        const player2FeedbackEl = document.getElementById('player2Feedback');
-        const player1ScoreEl = document.getElementById('player1Score');
-        const player2ScoreEl = document.getElementById('player2Score');
-        const player1StatusEl = document.getElementById('player1Status');
-        const player2StatusEl = document.getElementById('player2Status');
-        const progressEl = document.getElementById('progress');
-        const timerEl = document.getElementById('timer');
-        const questionCounterEl = document.getElementById('questionCounter');
-        const winnerEl = document.getElementById('winner');
-        const finalScore1El = document.getElementById('finalScore1');
-        const finalScore2El = document.getElementById('finalScore2');
-
-        // Start the game
+        let score = 0;
+        let timeLeft = 30;
+        let timer;
+        
+        // Elemen DOM
+        const startScreen = document.getElementById('start-screen');
+        const questionScreen = document.getElementById('question-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const startBtn = document.getElementById('start-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const questionElement = document.getElementById('question');
+        const optionsContainer = document.getElementById('options-container');
+        const feedbackElement = document.getElementById('feedback');
+        const questionCountElement = document.getElementById('question-count');
+        const scoreElement = document.getElementById('score');
+        const timerElement = document.getElementById('timer');
+        const progressElement = document.getElementById('progress');
+        const finalScoreElement = document.getElementById('final-score');
+        const resultMessageElement = document.getElementById('result-message');
+        const celebrationElement = document.getElementById('celebration');
+        
+        // Fungsi untuk memulai game
         function startGame() {
             startScreen.style.display = 'none';
-            gameScreen.style.display = 'block';
-            gameActive = true;
+            questionScreen.style.display = 'block';
             currentQuestion = 0;
-            scores = { player1: 0, player2: 0 };
-            updateScoreDisplay();
+            score = 0;
             loadQuestion();
         }
-
-        // Load a question
+        
+        // Fungsi untuk memuat pertanyaan
         function loadQuestion() {
-            if (currentQuestion >= questions.length) {
-                endGame();
-                return;
-            }
-
-            // Reset question state
-            player1Answered = false;
-            player2Answered = false;
-            player1ResponseTime = 0;
-            player2ResponseTime = 0;
-            timeLeft = 10;
-            questionStartTime = Date.now();
+            resetTimer();
+            startTimer();
             
-            // Clear feedback
-            player1FeedbackEl.textContent = '';
-            player1FeedbackEl.className = 'feedback';
-            player2FeedbackEl.textContent = '';
-            player2FeedbackEl.className = 'feedback';
-            
-            // Update player status
-            updatePlayerStatus(1, 'ready', 'Siap');
-            updatePlayerStatus(2, 'ready', 'Siap');
-            
-            // Update question counter
-            questionCounterEl.textContent = `Pertanyaan ${currentQuestion + 1} dari ${questions.length}`;
+            const question = questions[currentQuestion];
+            questionElement.textContent = question.question;
+            questionCountElement.textContent = `${currentQuestion + 1}/${questions.length}`;
+            scoreElement.textContent = score;
             
             // Update progress bar
-            const progress = (currentQuestion / questions.length) * 100;
-            progressEl.style.width = `${progress}%`;
+            progressElement.style.width = `${(currentQuestion / questions.length) * 100}%`;
             
-            // Load question text
-            const question = questions[currentQuestion];
-            questionEl.textContent = question.question;
+            // Kosongkan opsi sebelumnya
+            optionsContainer.innerHTML = '';
             
-            // Clear previous options
-            player1OptionsEl.innerHTML = '';
-            player2OptionsEl.innerHTML = '';
-            
-            // Create option buttons for both players
+            // Tambahkan opsi jawaban
             question.options.forEach((option, index) => {
-                const optionLetter = String.fromCharCode(65 + index); // A, B, C
-                
-                // Player 1 options
-                const player1OptionEl = document.createElement('div');
-                player1OptionEl.className = 'option';
-                player1OptionEl.textContent = `${optionLetter}. ${option}`;
-                player1OptionEl.dataset.answer = optionLetter;
-                player1OptionEl.addEventListener('click', () => selectAnswer(1, optionLetter));
-                player1OptionsEl.appendChild(player1OptionEl);
-                
-                // Player 2 options
-                const player2OptionEl = document.createElement('div');
-                player2OptionEl.className = 'option';
-                player2OptionEl.textContent = `${optionLetter}. ${option}`;
-                player2OptionEl.dataset.answer = optionLetter;
-                player2OptionEl.addEventListener('click', () => selectAnswer(2, optionLetter));
-                player2OptionsEl.appendChild(player2OptionEl);
+                const optionElement = document.createElement('div');
+                optionElement.classList.add('option');
+                optionElement.textContent = option;
+                optionElement.addEventListener('click', () => selectOption(index));
+                optionsContainer.appendChild(optionElement);
             });
             
-            // Start timer
-            startTimer();
+            // Sembunyikan tombol next dan feedback
+            nextBtn.style.display = 'none';
+            feedbackElement.textContent = '';
+            feedbackElement.className = 'feedback';
         }
-
-        // Start the countdown timer
-        function startTimer() {
-            clearInterval(timerInterval);
-            timerEl.textContent = timeLeft;
+        
+        // Fungsi untuk memilih opsi
+        function selectOption(selectedIndex) {
+            clearInterval(timer);
+            const question = questions[currentQuestion];
+            const options = document.querySelectorAll('.option');
             
-            timerInterval = setInterval(() => {
+            // Tampilkan jawaban yang benar dan salah
+            options.forEach((option, index) => {
+                if (index === question.correct) {
+                    option.classList.add('correct');
+                } else if (index === selectedIndex && index !== question.correct) {
+                    option.classList.add('incorrect');
+                }
+                option.style.pointerEvents = 'none';
+            });
+            
+            // Beri feedback
+            if (selectedIndex === question.correct) {
+                score += 10;
+                feedbackElement.textContent = "Jawaban Benar! +10 poin";
+                feedbackElement.classList.add('correct-feedback');
+            } else {
+                feedbackElement.textContent = `Jawaban Salah! Jawaban benar: ${question.options[question.correct]}`;
+                feedbackElement.classList.add('incorrect-feedback');
+            }
+            
+            // Tampilkan tombol next
+            nextBtn.style.display = 'block';
+        }
+        
+        // Fungsi untuk pertanyaan berikutnya
+        function nextQuestion() {
+            currentQuestion++;
+            
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+        
+        // Fungsi untuk menampilkan hasil
+        function showResult() {
+            questionScreen.style.display = 'none';
+            resultScreen.style.display = 'block';
+            
+            finalScoreElement.textContent = score;
+            
+            // Tentukan pesan berdasarkan skor
+            let message = "";
+            let celebration = "🎉";
+            
+            if (score >= 80) {
+                message = "Luar biasa! Anda jenius matematika!";
+                celebration = "🏆";
+            } else if (score >= 60) {
+                message = "Bagus! Pengetahuan matematika Anda cukup baik.";
+                celebration = "👍";
+            } else if (score >= 40) {
+                message = "Cukup baik, tetapi masih perlu belajar lagi.";
+                celebration = "💪";
+            } else {
+                message = "Jangan menyerah! Teruslah berlatih matematika.";
+                celebration = "📚";
+            }
+            
+            resultMessageElement.textContent = message;
+            celebrationElement.textContent = celebration;
+        }
+        
+        // Fungsi timer
+        function startTimer() {
+            timeLeft = 30;
+            timerElement.textContent = timeLeft;
+            
+            timer = setInterval(() => {
                 timeLeft--;
-                timerEl.textContent = timeLeft;
+                timerElement.textContent = timeLeft;
                 
                 if (timeLeft <= 0) {
-                    clearInterval(timerInterval);
-                    handleTimeUp();
+                    clearInterval(timer);
+                    // Otomatis pilih jawaban salah jika waktu habis
+                    const options = document.querySelectorAll('.option');
+                    if (options.length > 0 && !options[0].classList.contains('correct')) {
+                        selectOption(-1); // -1 berarti tidak memilih opsi yang benar
+                    }
                 }
             }, 1000);
         }
-
-        // Handle time up
-        function handleTimeUp() {
-            // Check if both players have answered
-            if (!player1Answered) {
-                updatePlayerStatus(1, 'waiting', 'Waktu Habis');
-                player1FeedbackEl.textContent = 'Waktu habis!';
-                player1FeedbackEl.className = 'feedback incorrect';
-                disablePlayerOptions(1);
-            }
-            
-            if (!player2Answered) {
-                updatePlayerStatus(2, 'waiting', 'Waktu Habis');
-                player2FeedbackEl.textContent = 'Waktu habis!';
-                player2FeedbackEl.className = 'feedback incorrect';
-                disablePlayerOptions(2);
-            }
-            
-            // Move to next question after delay
-            setTimeout(() => {
-                currentQuestion++;
-                loadQuestion();
-            }, 2000);
+        
+        function resetTimer() {
+            clearInterval(timer);
+            timeLeft = 30;
+            timerElement.textContent = timeLeft;
         }
-
-        // Handle answer selection
-        function selectAnswer(player, answer) {
-            if (!gameActive) return;
-            
-            // Check if player has already answered
-            if ((player === 1 && player1Answered) || (player === 2 && player2Answered)) {
-                return;
-            }
-            
-            // Mark player as answered
-            if (player === 1) {
-                player1Answered = true;
-                player1ResponseTime = Date.now() - questionStartTime;
-                updatePlayerStatus(1, 'answered', 'Sudah Jawab');
-            } else {
-                player2Answered = true;
-                player2ResponseTime = Date.now() - questionStartTime;
-                updatePlayerStatus(2, 'answered', 'Sudah Jawab');
-            }
-            
-            // Get question data
-            const question = questions[currentQuestion];
-            const isCorrect = answer === question.correctAnswer;
-            
-            // Update feedback
-            const feedbackEl = player === 1 ? player1FeedbackEl : player2FeedbackEl;
-            const optionsEl = player === 1 ? player1OptionsEl : player2OptionsEl;
-            
-            if (isCorrect) {
-                feedbackEl.textContent = 'Benar!';
-                feedbackEl.className = 'feedback correct';
-                
-                // Calculate score based on response time
-                const timeBonus = Math.max(0, 10 - Math.floor((player === 1 ? player1ResponseTime : player2ResponseTime) / 1000));
-                const points = 10 + timeBonus;
-                
-                // Update score
-                if (player === 1) {
-                    scores.player1 += points;
-                } else {
-                    scores.player2 += points;
-                }
-                updateScoreDisplay();
-            } else {
-                feedbackEl.textContent = `Salah! Jawaban yang benar adalah: ${question.correctAnswer}`;
-                feedbackEl.className = 'feedback incorrect';
-            }
-            
-            // Highlight correct and incorrect answers
-            const options = optionsEl.querySelectorAll('.option');
-            options.forEach(option => {
-                if (option.dataset.answer === question.correctAnswer) {
-                    option.classList.add('correct');
-                } else if (option.dataset.answer === answer && !isCorrect) {
-                    option.classList.add('incorrect');
-                }
-                option.classList.add('answered');
-            });
-            
-            // Check if both players have answered
-            if (player1Answered && player2Answered) {
-                clearInterval(timerInterval);
-                setTimeout(() => {
-                    currentQuestion++;
-                    loadQuestion();
-                }, 2000);
-            }
-        }
-
-        // Update player status
-        function updatePlayerStatus(player, status, text) {
-            const statusEl = player === 1 ? player1StatusEl : player2StatusEl;
-            statusEl.className = `player-status status-${status}`;
-            statusEl.textContent = text;
-        }
-
-        // Disable player options
-        function disablePlayerOptions(player) {
-            const optionsEl = player === 1 ? player1OptionsEl : player2OptionsEl;
-            const options = optionsEl.querySelectorAll('.option');
-            options.forEach(option => {
-                option.classList.add('answered');
-            });
-        }
-
-        // Update score display
-        function updateScoreDisplay() {
-            player1ScoreEl.textContent = scores.player1;
-            player2ScoreEl.textContent = scores.player2;
-        }
-
-        // End the game
-        function endGame() {
-            gameActive = false;
-            clearInterval(timerInterval);
-            gameScreen.style.display = 'none';
-            resultScreen.style.display = 'flex';
-            
-            // Determine winner
-            if (scores.player1 > scores.player2) {
-                winnerEl.textContent = 'Pemain 1 Menang!';
-            } else if (scores.player2 > scores.player1) {
-                winnerEl.textContent = 'Pemain 2 Menang!';
-            } else {
-                winnerEl.textContent = 'Permainan Seri!';
-            }
-            
-            // Display final scores
-            finalScore1El.textContent = scores.player1;
-            finalScore2El.textContent = scores.player2;
-        }
-
-        // Restart the game
-        function restartGame() {
+        
+        // Event listeners
+        startBtn.addEventListener('click', startGame);
+        nextBtn.addEventListener('click', nextQuestion);
+        restartBtn.addEventListener('click', () => {
             resultScreen.style.display = 'none';
-            startScreen.style.display = 'flex';
-        }
+            startScreen.style.display = 'block';
+        });
     </script>
 </body>
 </html>
